@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo formula 1</title>
+    <style>
+        /* Variables de color */
+        :root {
+            --rojo-f1: #e10600;
+            --oscuro: #15151e;
+            --gris-claro: #f3f3f3;
+            --blanco: #ffffff;
+        }
+
+        /* Configuración general */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-claro);
+            color: #333;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--rojo-f1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header span {
+            color: var(--rojo-f1);
+        }
+
+        /* Navegación */
+        nav {
+            background-color: #1f1f2e;
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: var(--blanco);
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--rojo-f1);
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Sección Hero */
+        .hero {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--rojo-f1);
+            transition: background-color 0.4s ease;
+        }
+
+        /* Grilla de escuderías: 4 en fila */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjetas de equipos */
+        .card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 15px;
+            color: var(--blanco);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Colores por equipo */
+        .ferrari { background-color: #ef1a2d; }
+        .redbull { background-color: #0600ef; }
+        .mercedes { background-color: #00a19c; color: #fff; }
+        .mclaren { background-color: #ff8000; color: #fff; }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Tabla de posiciones */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--blanco);
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Estilo especial para el Campeón del Mundo */
+        .campeon {
+            background-color: #fff4cc;
+            font-weight: bold;
+        }
+        .campeon:hover {
+            background-color: #ffe699;
+        }
+
+        /* Tarjetas de pilotos */
+        .f1-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .f1-card {
+            background: #1f1f27;
+            color: #ffffff;
+            border-radius: 12px;
+            width: 280px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #e10600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .f1-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-verstappen { border-bottom-color: #0600ef; }
+        .card-hamilton { border-bottom-color: #ef1a2d; }
+        .card-antonelli { border-bottom-color: #00a19c; }
+        .card-alonso { border-bottom-color: #006f62; }
+
+        .f1-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-style: italic;
+            position: absolute;
+            right: 15px;
+            top: -5px;
+            opacity: 0.15;
+            margin: 0;
+        }
+
+        .f1-team {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aeaeae;
+            margin: 0 0 5px 0;
+        }
+
+        .f1-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            line-height: 1.2;
+        }
+
+        .f1-stats {
+            border-top: 1px solid #38383f;
+            padding-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .f1-stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .f1-stat-label { color: #949498; }
+        .f1-stat-value { font-weight: 600; }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--oscuro);
+            color: #aaa;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mundo <span>Fórmula 1</span></h1>
+        <p>Mi portal de inicio a mi futuro como desarrollador de software.</p>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#equipos">Escuderías</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#campeonato">Campeonato</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- INICIO -->
+        <section id="inicio" class="hero">
+            <h2>¡Bienvenidos, fans de la velocidad!</h2>
+            <p>La Fórmula 1 es la máxima categoría del automovilismo mundial, regulada por la Federación Internacional del Automóvil (FIA). Aquí encontrarás información básica sobre los equipos más icónicos y cómo empezar a entender este apasionante deporte.</p>
+        </section>
+
+        <!-- ESCUDERÍAS (LAS 4 TARJETAS EN FILA) -->
+        <section id="equipos">
+            <h2>Escuderías Destacadas</h2>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="card-header ferrari">Scuderia Ferrari</div>
+                    <div class="card-body">
+                        <p>El equipo más antiguo, exitoso e histórico de la Fórmula 1.</p>
+                        <ul>
+                            <li><strong>Sede:</strong> Maranello, Italia</li>
+                            <li><strong>Color icónico:</strong> Rosso Corsa (Rojo)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header redbull">Red Bull Racing</div>
+                    <div class="card-body">
+                        <p>Conocidos por su agresiva innovación y dominio en la era moderna.</p>
+                        <ul>
+                            <li><strong>Sede:</strong> Milton Keynes, Reino Unido</li>
+                            <li><strong>Color icónico:</strong> Azul Marino</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header mercedes">Mercedes-AMG</div>
+                    <div class="card-body">
+                        <p>Los "Flechas de Plata", dominadores absolutos de la era híbrida.</p>
+                        <ul>
+                            <li><strong>Sede:</strong> Brackley, Reino Unido</li>
+                            <li><strong>Color icónico:</strong> Plateado / Verde Neón</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header mclaren">Mclaren F1 Team</div>
+                    <div class="card-body">
+                        <p>Cohete papaya, leyenda británica de la Fórmula 1.</p>
+                        <ul>
+                            <li><strong>Sede:</strong> Woking, Reino Unido</li>
+                            <li><strong>Color icónico:</strong> Naranja Papaya</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SIMULADOR -->
+        <section id="simulador" class="hero" style="text-align: center; margin-top: 30px;">
+            <h2>¿Quién ganará el Gran Premio? 🏆</h2>
+            <p id="mensaje-ganador">Presiona el botón para simular el ganador de la carrera</p>
+
+            <button onclick="simularCarrera()" style="padding: 12px 24px; font-size: 1rem; background-color: var(--rojo-f1); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                🏁 Simular Gran Premio de Abu Dhabi.
+            </button>
+        </section>
+
+        <!-- CAMPEONATO ACTUAL -->
+        <section id="campeonato" class="hero">
+            <h2>Campeonato Actual</h2>
+
+            <table>
+                <tr>
+                    <th>Piloto</th>
+                    <th>Escudería</th>
+                    <th>Puntos</th>
+                </tr>
+                <tr class="campeon">
+                    <td>Kimi Antonelli (WC)</td>
+                    <td>Mercedes-AMG</td>
+                    <td>442</td>
+                </tr>
+                <tr>
+                    <td>Max Verstappen</td>
+                    <td>Red Bull Racing</td>
+                    <td>341</td>
+                </tr>
+                <tr>
+                    <td>George Russell</td>
+                    <td>Mercedes-AMG</td>
+                    <td>294</td>
+                </tr>
+                <tr>
+                    <td>Lando Norris</td>
+                    <td>Mclaren F1 Team</td>
+                    <td>284</td>
+                </tr>
+                <tr>
+                    <td>Lewis Hamilton</td>
+                    <td>Scuderia Ferrari</td>
+                    <td>283</td>
+                </tr>
+            </table>
+        </section>
+
+    </div>
+
+    <!-- TARJETAS DE PILOTOS -->
+    <div class="f1-container">
+
+        <div class="f1-card card-verstappen">
+            <p class="f1-number">1</p>
+            <p class="f1-team">Red Bull Racing</p>
+            <h3 class="f1-name">Max<br>Verstappen</h3>
+
+            <div class="f1-stats">
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Nacionalidad:</span>
+                    <span class="f1-stat-value">Países Bajos</span>
+                </div>
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Campeonatos:</span>
+                    <span class="f1-stat-value">4</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="f1-card card-hamilton">
+            <p class="f1-number">44</p>
+            <p class="f1-team">Scuderia Ferrari</p>
+            <h3 class="f1-name">Lewis<br>Hamilton</h3>
+
+            <div class="f1-stats">
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Nacionalidad:</span>
+                    <span class="f1-stat-value">Reino Unido</span>
+                </div>
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Campeonatos:</span>
+                    <span class="f1-stat-value">7</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="f1-card card-antonelli">
+            <p class="f1-number">12</p>
+            <p class="f1-team">Mercedes-AMG</p>
+            <h3 class="f1-name">Kimi<br>Antonelli</h3>
+
+            <div class="f1-stats">
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Nacionalidad:</span>
+                    <span class="f1-stat-value">Italia</span>
+                </div>
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Campeonatos:</span>
+                    <span class="f1-stat-value">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="f1-card card-alonso">
+            <p class="f1-number">14</p>
+            <p class="f1-team">Aston Martin</p>
+            <h3 class="f1-name">Fernando<br>Alonso</h3>
+
+            <div class="f1-stats">
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Nacionalidad:</span>
+                    <span class="f1-stat-value">España</span>
+                </div>
+                <div class="f1-stat-item">
+                    <span class="f1-stat-label">Campeonatos:</span>
+                    <span class="f1-stat-value">2</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 - Creado por un futuro desarrollador de software de 13 años. 🏎️</p>
+    </footer>
+
+    <!-- JAVASCRIPT DEL SIMULADOR Y BUCLE DE PRUEBA -->
+    <script>
+        const estilosEquipos = [
+            { clave: "Ferrari", tipo: "color", valor: "#ffcccc" },
+            { clave: "Red Bull", tipo: "color", valor: "#cce6ff" },
+            { clave: "Mercedes", tipo: "color", valor: "#ccfff2" },
+            { clave: "McLaren", tipo: "color", valor: "#ffe5cc" },
+            { clave: "Alpine", tipo: "color", valor: "#f2ccff" },
+            { clave: "Racing Bulls", tipo: "color", valor: "#e6e6e6" },
+            { clave: "Cadillac", tipo: "color", valor: "#d1d1d1" },
+            { clave: "Aston Martin", tipo: "gradiente", valor: "linear-gradient(135deg, #ffcccc, #fffacc)" },
+            { clave: "Williams", tipo: "gradiente", valor: "linear-gradient(135deg, #ffffff, #cce0ff)" },
+            { clave: "Haas", tipo: "gradiente", valor: "linear-gradient(135deg, #ffffff, #ff4d4d)" },
+            { clave: "Audi", tipo: "gradiente", valor: "linear-gradient(135deg, #b3b3b3, #ff1a1a)" }
+        ];
+
+        function simularCarrera() {
+            const escuderias = [
+                "Scuderia Ferrari 🏎️🔴",
+                "Red Bull Racing 🏎️🔵",
+                "Mercedes-AMG 🏎️🟢",
+                "McLaren 🏎️🟠",
+                "Alpine 🏎️🟣",
+                "Racing Bulls 🏎️⚪",
+                "Cadillac 🏎️⚫",
+                "Aston Martin 🏎️🔴🟡",
+                "Williams racing 🏎️⚪🔵",
+                "Haas Team 🏎️⚪🔴",
+                "Audi 🏎️🔴🟠"
+            ];
+
+            const indiceAleatorio = Math.floor(Math.random() * escuderias.length);
+            const ganador = escuderias[indiceAleatorio];
+
+            const textoMensaje = document.getElementById("mensaje-ganador");
+            textoMensaje.innerHTML = "<strong>¡Victoria para: " + ganador + "!</strong>";
+
+            const seccionSimulador = document.getElementById("simulador");
+            seccionSimulador.style.backgroundImage = "none";
+            seccionSimulador.style.backgroundColor = "";
+
+            const estilo = estilosEquipos.find((item) => ganador.includes(item.clave));
+
+            if (estilo) {
+                if (estilo.tipo === "gradiente") {
+                    seccionSimulador.style.backgroundImage = estilo.valor;
+                } else {
+                    seccionSimulador.style.backgroundColor = estilo.valor;
+                }
+            }
+        }
+
+        // Bucle para simular una carrera corta de 5 vueltas (se ve en F12 -> Console)
+        for (let vuelta = 1; vuelta <= 5; vuelta++) {
+            console.log("🏎️ Completando vuelta número: " + vuelta);
+        }
+
+        console.log("🏁 ¡Bandera a cuadros! Carrera terminada.");
+    </script>
+
+</body>
+</html>
